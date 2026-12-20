@@ -72,6 +72,7 @@
         <div class="sandbox-env-actions">
             <button id="btn-save-env" class="button blue"><i class="fas fa-save"></i> {_w('Save')|escape}</button>
             <button id="btn-delete-env" class="button red"><i class="fas fa-trash-alt"></i> {_w('Delete')|escape}</button>
+            <button id="btn-clone-env" class="button light-gray" title="{_w('Create a new environment with the same variables')|escape}"><i class="fas fa-clone"></i> {_w('Clone')|escape}</button>
             <button id="btn-export-env" class="button light-gray"><i class="fas fa-file-download"></i> {_w('Export')|escape}</button>
         </div>
     </div>
@@ -92,6 +93,8 @@ $(() => {
             cancel:           {_w('Cancel')|json_encode:256},
             saved:            {_w('Environment saved')|json_encode:256},
             imported:         {_w('Environment imported')|json_encode:256},
+            copy_name:        {_w('%s (copy)')|json_encode:256},
+            clone_hint:       {_w('The copy is not saved yet: change the name and values, then click “Save”')|json_encode:256},
         },
     }).init();
 });

@@ -12,6 +12,8 @@
                 cancel:           'Cancel',
                 saved:            'Environment saved',
                 imported:         'Environment imported',
+                copy_name:        '%s (copy)',
+                clone_hint:       'The copy is not saved yet: change the name and values, then click “Save”',
             }, options.l10n || {});
         }
 
@@ -43,6 +45,11 @@
             $("#btn-save-env").on("click", () => this.saveEnvironment());
             $("#btn-delete-env").on("click", () => this.deleteEnvironment());
             $("#btn-export-env").on("click", () => this.exportEnvironment());
+            $("#btn-clone-env").on("click", () => this.cloneEnvironment());
+
+            $(document).on("click", ".js-remove-var", (e) => {
+                $(e.currentTarget).closest("tr").remove();
+            });
 
             $("#import-env-file").on("change", (e) => {
                 const file = e.target.files[0];
@@ -70,8 +77,29 @@
                     const vars = env.variables_parsed ?? {};
                     Object.entries(vars).forEach(([k, v]) => this.addVarRow(k, v));
                     this.showEditor();
+                    this.updateButtons();
                 },
             });
+        }
+
+        // Switches the editor to a new environment, keeping the variables from the form.
+        // Nothing is written to the database until "Save" is clicked.
+        cloneEnvironment() {
+            if (!this.currentEnvId) return;
+            this.currentEnvId = null;
+            $("#env-id").val("");
+            $("#env-shared").prop("checked", false);
+            $(".js-select-env").parent().removeClass("selected");
+            const $name = $("#env-name");
+            $name.val(this.l10n.copy_name.replace("%s", $name.val().trim()))
+                .trigger("focus").trigger("select");
+            this.updateButtons();
+            SandboxToast.show(this.l10n.clone_hint);
+        }
+
+        updateButtons() {
+            const saved = !!this.currentEnvId;
+            $("#btn-delete-env, #btn-export-env, #btn-clone-env").prop("disabled", !saved);
         }
 
         newEnvironment() {
@@ -81,6 +109,7 @@
             $("#env-shared").prop("checked", false);
             $("#vars-body").empty();
             this.showEditor();
+            this.updateButtons();
             $(".js-select-env").parent().removeClass("selected");
         }
 
@@ -93,9 +122,6 @@
                 </tr>
             `;
             $("#vars-body").append(row);
-            $(document).on("click", ".js-remove-var", function () {
-                $(this).closest("tr").remove();
-            });
         }
 
         saveEnvironment() {
@@ -141,6 +167,7 @@
                     if (status !== "ok") return;
                     this.currentEnvId = env.id;
                     $("#env-id").val(env.id);
+                    this.updateButtons();
                     SandboxToast.show(this.l10n.saved);
                     this.refreshEnvList();
                 },

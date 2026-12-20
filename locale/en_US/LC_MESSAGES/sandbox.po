@@ -279,3 +279,15 @@ msgstr "Save a variable for the current user"
 
 msgid "Delete a variable of the current user"
 msgstr "Delete a variable of the current user"
+
+msgid "Clone"
+msgstr "Clone"
+
+msgid "Create a new environment with the same variables"
+msgstr "Create a new environment with the same variables"
+
+msgid "%s (copy)"
+msgstr "%s (copy)"
+
+msgid "The copy is not saved yet: change the name and values, then click “Save”"
+msgstr "The copy is not saved yet: change the name and values, then click “Save”"

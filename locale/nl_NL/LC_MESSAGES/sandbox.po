@@ -279,3 +279,15 @@ msgstr "Variabele opslaan voor de huidige gebruiker"
 
 msgid "Delete a variable of the current user"
 msgstr "Variabele van de huidige gebruiker verwijderen"
+
+msgid "Clone"
+msgstr "Klonen"
+
+msgid "Create a new environment with the same variables"
+msgstr "Nieuwe omgeving maken met dezelfde variabelen"
+
+msgid "%s (copy)"
+msgstr "%s (kopie)"
+
+msgid "The copy is not saved yet: change the name and values, then click “Save”"
+msgstr "De kopie is nog niet opgeslagen: wijzig de naam en de waarden en klik daarna op ‘Opslaan’"
