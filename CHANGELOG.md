@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.5.0] — 2026-12-20
+
+### Added
+- Environments: a "Clone" button opens a new, unsaved environment with the same variables
+  as the current one (named "… (copy)", private), so e.g. `avia_prod` can be made from
+  `avia_dev` by changing only the values (SB-1083).
+
+### Fixed
+- Environments: the click handler for removing a variable row was attached again for
+  every added row.
+- Environments: "Delete", "Export" and "Clone" are disabled for an environment that has
+  not been saved yet.
+
 ## [1.4.0] — 2026-10-13
 
 ### Added

@@ -279,3 +279,15 @@ msgstr "Ағымдағы пайдаланушы үшін айнымалыны с
 
 msgid "Delete a variable of the current user"
 msgstr "Ағымдағы пайдаланушының айнымалысын жою"
+
+msgid "Clone"
+msgstr "Клондау"
+
+msgid "Create a new environment with the same variables"
+msgstr "Дәл сондай айнымалылары бар жаңа орта жасау"
+
+msgid "%s (copy)"
+msgstr "%s (көшірме)"
+
+msgid "The copy is not saved yet: change the name and values, then click “Save”"
+msgstr "Көшірме әлі сақталмаған: атауы мен мәндерін өзгертіп, «Сақтау» түймесін басыңыз"

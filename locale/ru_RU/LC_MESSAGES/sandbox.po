@@ -270,3 +270,15 @@ msgstr "Сохранить переменную для текущего поль
 
 msgid "Delete a variable of the current user"
 msgstr "Удалить переменную текущего пользователя"
+
+msgid "Clone"
+msgstr "Клонировать"
+
+msgid "Create a new environment with the same variables"
+msgstr "Создать новое окружение с теми же переменными"
+
+msgid "%s (copy)"
+msgstr "%s (копия)"
+
+msgid "The copy is not saved yet: change the name and values, then click “Save”"
+msgstr "Копия ещё не сохранена: измените название и значения и нажмите «Сохранить»"
